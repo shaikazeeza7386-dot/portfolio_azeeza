@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azeeza Shaik | Developer Portfolio</title>
+<meta name="description" content="Portfolio of Azeeza Shaik, B.Tech Computer Science & Engineering student at St. Mary's Women's Engineering College. Projects, skills, journey, and verified certificates.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23080b12' stroke='%2353f4e5' stroke-width='6'/><text x='50%' y='62%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='700' fill='%2353f4e5'>AZ.</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<canvas class="bg-particles" id="bgParticles" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">AZ<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#resume">RESUME</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#journey">JOURNEY</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#certifications">CERTIFICATES</a>
+      <a href="#contact" class="nav-cta">LET'S CONNECT ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-content reveal">
+   <div class="status"><i></i> OPEN TO LEARNING &amp; OPPORTUNITIES</div>
+   <h1>HELLO,<br> I'M <span class="name">AZEEZA.</span></h1>
+   <h2>Future <span class="type-line" id="typing">Frontend Developer</span></h2>
+   <p class="hero-text">
+    I'm a Computer Science student passionate about building engaging digital experiences.
+    I enjoy learning web technologies, solving problems, and turning ideas into websites.
+   </p>
+   <div class="hero-actions">
+    <a class="btn" href="#projects">EXPLORE MY WORK ↗</a>
+    <a class="btn btn-outline" href="#contact">CONTACT ME</a>
+   </div>
+   <div class="hero-meta">
+    <div class="meta-item"><strong>2024–28</strong><span>B.TECH JOURNEY</span></div>
+    <div class="meta-item"><strong>04</strong><span>FEATURED PROJECTS</span></div>
+    <div class="meta-item"><strong>08</strong><span>CERTIFICATES</span></div>
+    <div class="meta-item"><strong>01</strong><span>INTERNSHIP</span></div>
+   </div>
+  </div>
+
+  <div class="scene" id="heroScene">
+   <div class="scene-glow"></div>
+   <div class="orbit"><div class="orbit-spin"></div></div>
+   <div class="orbit two"><div class="orbit-spin"></div></div>
+   <div class="orbit three"><div class="orbit-spin"></div></div>
+
+   <div class="prism-core" id="prismCore" title="Drag to spin 3D Glass Prism • Double-click to reset">
+    <div class="prism-layer back"></div>
+    <div class="prism-layer mid"></div>
+    <div class="prism-layer front"></div>
+    <div class="prism-energy-core"></div>
+   </div>
+
+   <div class="skill-orb orb-1" title="Drag orb (double-click to reset)">JS</div>
+   <div class="skill-orb purple orb-2" title="Drag orb (double-click to reset)">UI/UX</div>
+   <div class="skill-orb orb-3" title="Drag orb (double-click to reset)">AI</div>
+
+   <div class="floating-label label-one" title="Drag me (double-click to reset)">HTML / CSS / JS</div>
+   <div class="floating-label label-two" title="Drag me (double-click to reset)">CSE STUDENT · INDIA</div>
+   <div class="floating-label label-three" title="Drag me (double-click to reset)">✦ SPIN PRISM &amp; DRAG ORBS</div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee">
+ <div class="marquee-track">
+  <span>HTML5 <b>✦</b></span><span>CSS3 <b>✦</b></span><span>JAVASCRIPT <b>✦</b></span>
+  <span>C PROGRAMMING <b>✦</b></span><span>JAVA BASICS <b>✦</b></span><span>CREATIVITY <b>✦</b></span>
+  <span>HTML5 <b>✦</b></span><span>CSS3 <b>✦</b></span><span>JAVASCRIPT <b>✦</b></span>
+  <span>C PROGRAMMING <b>✦</b></span><span>JAVA BASICS <b>✦</b></span><span>CREATIVITY <b>✦</b></span>
+  <span>HTML5 <b>✦</b></span><span>CSS3 <b>✦</b></span><span>JAVASCRIPT <b>✦</b></span>
+  <span>C PROGRAMMING <b>✦</b></span><span>JAVA BASICS <b>✦</b></span><span>CREATIVITY <b>✦</b></span>
+  <span>HTML5 <b>✦</b></span><span>CSS3 <b>✦</b></span><span>JAVASCRIPT <b>✦</b></span>
+  <span>C PROGRAMMING <b>✦</b></span><span>JAVA BASICS <b>✦</b></span><span>CREATIVITY <b>✦</b></span>
+ </div>
+</div>
+
+<section class="section" id="about">
+ <div class="glow" style="top:100px;left:-180px"></div>
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="section-tag">// 01 — ABOUT ME</div>
+   <h2 class="section-title">A LITTLE ABOUT <span class="accent">ME.</span></h2>
+  </div>
+  <div class="about-grid">
+   <div class="profile-card reveal">
+    <div class="profile-photo">
+     <img src="profile.jpg" alt="Azeeza Shaik">
+    </div>
+    <div class="profile-caption"><span>AZEEZA SHAIK</span><span>PORTFOLIO / 2026</span></div>
+   </div>
+   <div class="about-copy reveal">
+    <div class="section-tag">WHO AM I?</div>
+    <h2 class="section-title" style="font-size:35px">Learning today.<br><span class="accent">Building tomorrow.</span></h2>
+    <p>
+     I am Azeeza Shaik, a B.Tech Computer Science student at St. Mary's Women's Engineering College.
+     I am interested in frontend development and enjoy exploring how websites are designed and built.
+    </p>
+    <p>
+     I believe in learning by doing. I am continuously improving my programming and web development
+     skills through practice and projects. My goal is to grow into a skilled software professional.
+    </p>
+    <div class="about-actions" id="resume">
+     <a class="btn" href="resume.html" target="_blank" rel="noopener noreferrer">VIEW RESUME ↗</a>
+     <a class="btn btn-outline" href="Azeeza_Shaik_Resume.pdf" download="Azeeza_Shaik_Resume.pdf">DOWNLOAD RESUME ↓</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="skills">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="section-tag">// 02 — MY TOOLKIT</div>
+   <h2 class="section-title">SKILLS &amp; <span class="accent">TECHNOLOGIES.</span></h2>
+   <p class="section-desc">The technologies and tools I have been learning and working with. I am continuously improving my skills.</p>
+  </div>
+  <div class="skills-grid">
+   <div class="skill-card reveal" style="--level:65%">
+    <div class="skill-icon">🌐</div><h3>HTML</h3>
+    <p>Building structured web pages using HTML elements and semantic markup.</p>
+    <div class="skill-level"><span></span></div>
+   </div>
+   <div class="skill-card reveal" style="--level:55%">
+    <div class="skill-icon">🎨</div><h3>CSS</h3>
+    <p>Learning layouts, styling, responsive design, and visual effects.</p>
+    <div class="skill-level"><span></span></div>
+   </div>
+   <div class="skill-card reveal" style="--level:35%">
+    <div class="skill-icon">⚡</div><h3>JavaScript</h3>
+    <p>Developing my understanding of programming logic and interactivity.</p>
+    <div class="skill-level"><span></span></div>
+   </div>
+   <div class="skill-card reveal" style="--level:40%">
+    <div class="skill-icon">💻</div><h3>C Programming</h3>
+    <p>Familiar with programming fundamentals and basic problem solving.</p>
+    <div class="skill-level"><span></span></div>
+   </div>
+   <div class="skill-card reveal" style="--level:35%">
+    <div class="skill-icon">☕</div><h3>Java</h3>
+    <p>Learning core Java concepts and basic programming.</p>
+    <div class="skill-level"><span></span></div>
+   </div>
+   <div class="skill-card reveal" style="--level:70%">
+    <div class="skill-icon">🧩</div><h3>Creative Tools</h3>
+    <p>Using Canva, MS Office, and online research tools.</p>
+    <div class="skill-level"><span></span></div>
+   </div>
+  </div>
+  <p class="muted mono" style="font-size:10px;margin-top:18px">* Visual indicators are approximate self-assessments, not test scores.</p>
+ </div>
+</section>
+
+<section class="section" id="journey">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="section-tag">// 03 — MY JOURNEY</div>
+   <h2 class="section-title">EDUCATION &amp; <span class="accent">EXPERIENCE.</span></h2>
+  </div>
+  <div class="about-grid">
+   <div class="reveal">
+    <div class="section-tag">EDUCATION</div>
+    <div class="timeline">
+     <div class="timeline-item">
+      <div class="timeline-date">2024 — 2028</div>
+      <h3>Bachelor of Technology</h3>
+      <div class="place">St. Mary's Women's Engineering College</div>
+      <p>Computer Science and Engineering</p>
+     </div>
+     <div class="timeline-item">
+      <div class="timeline-date">2022 — 2024</div>
+      <h3>Intermediate</h3>
+      <p>Completed higher secondary education with 81.1%.</p>
+     </div>
+     <div class="timeline-item">
+      <div class="timeline-date">2021 — 2022</div>
+      <h3>SSC</h3>
+      <p>Completed secondary education with 73.5%.</p>
+     </div>
+    </div>
+   </div>
+   <div class="reveal">
+    <div class="section-tag">EXPERIENCE</div>
+    <div class="timeline">
+     <div class="timeline-item">
+      <div class="timeline-date">2 MONTHS</div>
+      <h3>Animation Internship</h3>
+      <div class="place">Internship Experience</div>
+      <p>Completed a two-month internship in animation, gaining exposure to creative work and visual content development.</p>
+     </div>
+     <div class="timeline-item">
+      <div class="timeline-date">ONGOING</div>
+      <h3>Frontend Development Learning</h3>
+      <div class="place">Personal Learning Journey</div>
+      <p>Practising HTML, CSS, JavaScript, and building projects to strengthen frontend development skills.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="projects">
+ <div class="glow" style="right:-180px;top:120px"></div>
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="section-tag">// 04 — SELECTED WORK</div>
+   <h2 class="section-title">PROJECTS I'VE <span class="accent">WORKED ON.</span></h2>
+   <p class="section-desc">A few projects and concepts that reflect my interest in technology and problem-solving.</p>
+  </div>
+  <div class="projects-grid">
+   <article class="project-card reveal">
+    <div class="project-art"><div class="art-icon">♻️</div></div>
+    <div class="project-body">
+     <div class="project-type">01 / WEB PROJECT</div>
+     <h3>FoodRescue</h3>
+     <p>A live food waste management platform connecting food donors, restaurants, and event hosts with local NGOs to help redirect surplus food to people in need.</p>
+     <div class="tags"><span>HTML5 / CSS3</span><span>JAVASCRIPT</span><span>FOOD WASTE</span><span>LOVABLE</span></div>
+     <div class="project-links">
+      <a class="project-link" href="https://shaikazeeza7386-dot.github.io/Food-Waste-System-/" target="_blank" rel="noopener noreferrer">VIEW LIVE PROJECT ↗</a>
+      <a class="project-link secondary" href="https://github.com/shaikazeeza7386-dot/Food-Waste-System-" target="_blank" rel="noopener noreferrer">GITHUB REPO ↗</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="project-card reveal">
+    <div class="project-art purple"><div class="art-icon">🛡️</div></div>
+    <div class="project-body">
+     <div class="project-type">02 / SIH PROJECT CONCEPT</div>
+     <h3>ProjectShield AI</h3>
+     <p>An AI-powered project risk intelligence and early warning system designed to identify possible project delays, cost risks, and milestone issues with predictive health scores.</p>
+     <div class="tags"><span>AI CONCEPT</span><span>REACT.JS</span><span>RISK ANALYSIS</span><span>SIH26103</span></div>
+     <div class="project-links">
+      <a class="project-link" href="https://shaikazeeza7386-dot.github.io/PROJECTSCHEILD-AI/" target="_blank" rel="noopener noreferrer">VIEW LIVE PROJECT ↗</a>
+      <a class="project-link secondary" href="https://github.com/shaikazeeza7386-dot/PROJECTSCHEILD-AI" target="_blank" rel="noopener noreferrer">GITHUB REPO ↗</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="project-card reveal">
+    <div class="project-art blue"><div class="art-icon">📊</div></div>
+    <div class="project-body">
+     <div class="project-type">03 / ANALYTICS &amp; WORKFLOW</div>
+     <h3>AI-Powered Project Intelligence Platform</h3>
+     <p>A real-time engineering workflow analytics dashboard featuring sprint velocity forecasting, automated bottleneck detection, and delivery timeline projections for teams.</p>
+     <div class="tags"><span>JAVASCRIPT</span><span>CSS3</span><span>ANALYTICS</span><span>AI WORKFLOW</span></div>
+     <div class="project-links">
+      <a class="project-link" href="project-intelligence.html" target="_blank" rel="noopener noreferrer">VIEW LIVE PROJECT ↗</a>
+      <a class="project-link secondary" href="https://github.com/shaikazeeza7386-dot" target="_blank" rel="noopener noreferrer">GITHUB REPO ↗</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="project-card reveal">
+    <div class="project-art rose"><div class="art-icon">✨</div></div>
+    <div class="project-body">
+     <div class="project-type">04 / LUXURY UI &amp; WEB PLATFORM</div>
+     <h3>Lumière Beauté</h3>
+     <p>A modern luxury salon and spa web platform featuring organized service menus, signature treatment showcases, customer testimonials, and an easy inquiry workflow.</p>
+     <div class="tags"><span>HTML5</span><span>CSS3</span><span>LUXURY UI</span><span>RESPONSIVE</span></div>
+     <div class="project-links">
+      <a class="project-link" href="https://shaikazeeza7386-dot.github.io/Lumiere-Beauty/" target="_blank" rel="noopener noreferrer">VIEW LIVE PROJECT ↗</a>
+      <a class="project-link secondary" href="https://github.com/shaikazeeza7386-dot/Lumiere-Beauty" target="_blank" rel="noopener noreferrer">GITHUB REPO ↗</a>
+     </div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="certifications">
+ <div class="glow" style="left:-180px;bottom:80px"></div>
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="section-tag">// 05 — CREDENTIALS &amp; TRAINING</div>
+   <h2 class="section-title">VERIFIED <span class="accent">CERTIFICATES.</span></h2>
+   <p class="section-desc">Certified training programs, hackathons, and technical initiatives completed across full-stack web development and AI.</p>
+  </div>
+  <div class="cert-grid">
+
+   <article class="cert-card reveal">
+    <div class="cert-thumb" role="button" tabindex="0" aria-label="Preview Internshala Web Development Certificate" data-cert-src="image3.jpg" data-cert-title="Web Development Training (8-Week Course)" data-cert-issuer="INTERNSHALA TRAININGS">
+     <span class="cert-badge">TRAINING</span>
+     <span class="cert-date">DEC 2024</span>
+     <img src="image3.jpg" alt="Internshala Web Development Certificate" loading="lazy">
+    </div>
+    <div class="cert-body">
+     <div class="cert-issuer">INTERNSHALA TRAININGS</div>
+     <h3>Web Development (8-Week Training)</h3>
+     <p>Completed certified training covering HTML, CSS, Bootstrap, DBMS, PHP, JavaScript, React, Final Project, and AI in Web Development.</p>
+     <div class="cert-actions">
+      <button type="button" class="cert-btn" data-cert-src="image3.jpg" data-cert-title="Web Development Training (8-Week Course)" data-cert-issuer="INTERNSHALA TRAININGS">VIEW CERTIFICATE ↗</button>
+      <span class="muted mono" style="font-size:10px">VERIFIED</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="cert-card reveal">
+    <div class="cert-thumb" role="button" tabindex="0" aria-label="Preview Aajhub Full Stack Web Development Certificate" data-cert-src="image2.jpg" data-cert-title="Full Stack Web Development Course" data-cert-issuer="AAJHUB &amp; SAPIENZ RECRUIT">
+     <span class="cert-badge">FULL STACK</span>
+     <span class="cert-date">AUG 2025</span>
+     <img src="image2.jpg" alt="Aajhub Full Stack Web Development Certificate" loading="lazy">
+    </div>
+    <div class="cert-body">
+     <div class="cert-issuer">AAJHUB × SAPIENZ RECRUIT</div>
+     <h3>Full Stack Web Development Course</h3>
+     <p>Certificate of Course Completion for Full Stack Web Development conducted jointly by Aajhub and Sapienz Recruit (ID: CERT-1755703952707).</p>
+     <div class="cert-actions">
+      <button type="button" class="cert-btn" data-cert-src="image2.jpg" data-cert-title="Full Stack Web Development Course" data-cert-issuer="AAJHUB &amp; SAPIENZ RECRUIT">VIEW CERTIFICATE ↗</button>
+      <span class="muted mono" style="font-size:10px">VERIFIED</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="cert-card reveal">
+    <div class="cert-thumb" role="button" tabindex="0" aria-label="Preview byteXL Front End Development Hackathon Certificate" data-cert-src="image1.jpg" data-cert-title="Hackathon on Front End Development" data-cert-issuer="BYTEXL × SMWEC">
+     <span class="cert-badge">HACKATHON</span>
+     <span class="cert-date">FEB 2026</span>
+     <img src="image1.jpg" alt="byteXL Front End Development Hackathon Certificate" loading="lazy">
+    </div>
+    <div class="cert-body">
+     <div class="cert-issuer">BYTEXL × ST. MARY'S WEC</div>
+     <h3>Hackathon on Front End Development</h3>
+     <p>Participated in the 2-day Front End Development Hackathon (Team: Strome Breaker's) organized by byteXL at St. Mary's Women's Engineering College.</p>
+     <div class="cert-actions">
+      <button type="button" class="cert-btn" data-cert-src="image1.jpg" data-cert-title="Hackathon on Front End Development" data-cert-issuer="BYTEXL × SMWEC">VIEW CERTIFICATE ↗</button>
+      <span class="muted mono" style="font-size:10px">VERIFIED</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="cert-card reveal">
+    <div class="cert-thumb" role="button" tabindex="0" aria-label="Preview Google AI Mode Certificate" data-cert-src="image4.jpg" data-cert-title="AI Mode — Product Understanding" data-cert-issuer="GOOGLE STUDENT AMBASSADOR PROGRAM 2026">
+     <span class="cert-badge">GOOGLE AI</span>
+     <span class="cert-date">JUL 2026</span>
+     <img src="image4.jpg" alt="Google Student Ambassador AI Mode Certificate" loading="lazy">
+    </div>
+    <div class="cert-body">
+     <div class="cert-issuer">GOOGLE STUDENT AMBASSADOR 2026</div>
+     <h3>AI Mode: Product Understanding</h3>
+     <p>Actively participated in AI Mode – Product Understanding conducted under the Google Student Ambassador Program 2026 at St. Mary's WEC.</p>
+     <div class="cert-actions">
+      <button type="button" class="cert-btn" data-cert-src="image4.jpg" data-cert-title="AI Mode — Product Understanding" data-cert-issuer="GOOGLE STUDENT AMBASSADOR PROGRAM 2026">VIEW CERTIFICATE ↗</button>
+      <span class="muted mono" style="font-size:10px">VERIFIED</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="cert-card reveal">
+    <div class="cert-thumb" role="button" tabindex="0" aria-label="Preview Google Build Night Edition Certificate" data-cert-src="image5.jpg" data-cert-title="Fund My Crazy: Build Night Edition" data-cert-issuer="GOOGLE STUDENT AMBASSADOR PROGRAM 2026">
+     <span class="cert-badge">GEMINI CHALLENGE</span>
+     <span class="cert-date">SEP 2026</span>
+     <img src="image5.jpg" alt="Google Student Ambassador Build Night Edition Certificate" loading="lazy">
+    </div>
+    <div class="cert-body">
+     <div class="cert-issuer">GOOGLE STUDENT AMBASSADOR 2026</div>
+     <h3>Build Night Edition (Gemini)</h3>
+     <p>Participated in the Fund My Crazy: Build Night Challenge using Gemini to visually reimagine an everyday piece of city life.</p>
+     <div class="cert-actions">
+      <button type="button" class="cert-btn" data-cert-src="image5.jpg" data-cert-title="Fund My Crazy: Build Night Edition" data-cert-issuer="GOOGLE STUDENT AMBASSADOR PROGRAM 2026">VIEW CERTIFICATE ↗</button>
+      <span class="muted mono" style="font-size:10px">VERIFIED</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="cert-card reveal">
+    <div class="cert-thumb" role="button" tabindex="0" aria-label="Preview Microsoft Introduction to AI Concepts Certificate" data-cert-src="image6.jpg" data-cert-title="Introduction to AI Concepts" data-cert-issuer="MICROSOFT">
+     <span class="cert-badge">MICROSOFT AI</span>
+     <span class="cert-date">SEP 2026</span>
+     <img src="image6.jpg" alt="Microsoft Introduction to AI Concepts Certificate" loading="lazy">
+    </div>
+    <div class="cert-body">
+     <div class="cert-issuer">MICROSOFT</div>
+     <h3>Introduction to AI Concepts</h3>
+     <p>Successfully completed foundational Artificial Intelligence concepts training issued by Microsoft, exploring core AI principles and modern applications.</p>
+     <div class="cert-actions">
+      <button type="button" class="cert-btn" data-cert-src="image6.jpg" data-cert-title="Introduction to AI Concepts" data-cert-issuer="MICROSOFT">VIEW CERTIFICATE ↗</button>
+      <span class="muted mono" style="font-size:10px">VERIFIED</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="cert-card reveal">
+    <div class="cert-thumb" role="button" tabindex="0" aria-label="Preview NPTEL Cyber Security and Privacy Certificate" data-cert-src="image7.jpg" data-cert-title="Cyber Security and Privacy (12-Week Elite)" data-cert-issuer="NPTEL × IIT MADRAS">
+     <span class="cert-badge">NPTEL ELITE</span>
+     <span class="cert-date">OCT 2026</span>
+     <img src="image7.jpg" alt="NPTEL Cyber Security and Privacy Certificate" loading="lazy">
+    </div>
+    <div class="cert-body">
+     <div class="cert-issuer">NPTEL × IIT MADRAS</div>
+     <h3>Cyber Security and Privacy</h3>
+     <p>Earned ELITE certification in the 12-week NPTEL online course by IIT Madras (Jul–Oct 2026) with a 60% consolidated score and 24.69/25 in assignments.</p>
+     <div class="cert-actions">
+      <button type="button" class="cert-btn" data-cert-src="image7.jpg" data-cert-title="Cyber Security and Privacy (12-Week Elite)" data-cert-issuer="NPTEL × IIT MADRAS">VIEW CERTIFICATE ↗</button>
+      <span class="muted mono" style="font-size:10px">VERIFIED</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="cert-card reveal">
+    <div class="cert-thumb" role="button" tabindex="0" aria-label="Preview NEN Wadhwani Foundation Gold Certificate" data-cert-src="image8.jpg" data-cert-title="Ignite Full — Venture Idea Development (Gold)" data-cert-issuer="NEN × WADHWANI FOUNDATION">
+     <span class="cert-badge">GOLD CERTIFICATE</span>
+     <span class="cert-date">DEC 2026</span>
+     <img src="image8.jpg" alt="NEN Wadhwani Foundation Gold Certificate" loading="lazy">
+    </div>
+    <div class="cert-body">
+     <div class="cert-issuer">NEN × WADHWANI FOUNDATION</div>
+     <h3>Ignite Full: Venture Idea Development</h3>
+     <p>Awarded Gold Certificate for completing 42 hours of training and developing a Certified Practice Venture recognized for evidence-based analysis and real-world impact.</p>
+     <div class="cert-actions">
+      <button type="button" class="cert-btn" data-cert-src="image8.jpg" data-cert-title="Ignite Full — Venture Idea Development (Gold)" data-cert-issuer="NEN × WADHWANI FOUNDATION">VIEW CERTIFICATE ↗</button>
+      <span class="muted mono" style="font-size:10px">VERIFIED</span>
+     </div>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="quote-box reveal">
+   <p>“Every expert was once a beginner. I'm here to <span class="accent">learn, create, and grow</span> one project at a time.”</p>
+   <span>— AZEEZA SHAIK</span>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="section-tag">// 06 — GET IN TOUCH</div>
+   <h2 class="section-title">LET'S BUILD SOMETHING <span class="accent">TOGETHER.</span></h2>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-info reveal">
+    <h2 style="font-size:27px">Have an opportunity or an idea?</h2>
+    <p>I'm interested in learning, connecting with people, and exploring opportunities related to frontend development and technology.</p>
+    <div class="contact-row"><div class="ico">⌖</div><div><small>LOCATION</small><strong>Andhra Pradesh, India</strong></div></div>
+    <div class="contact-row" id="copyEmailRow" role="button" tabindex="0" title="Click to copy email &amp; focus message form" style="cursor:pointer"><div class="ico">✉</div><div><small>EMAIL (CLICK TO COPY)</small><strong class="accent" id="emailCopyText">shaikazeeza7386@gmail.com</strong></div></div>
+    <div class="contact-row"><div class="ico">↗</div><div><small>LINKEDIN</small><strong><a href="https://www.linkedin.com/in/azeeza-shaik-08769b38a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">linkedin.com/in/azeeza-shaik-08769b38a ↗</a></strong></div></div>
+    <div class="contact-row"><div class="ico">⌘</div><div><small>GITHUB</small><strong><a href="https://github.com/shaikazeeza7386-dot" target="_blank" rel="noopener noreferrer">github.com/shaikazeeza7386-dot ↗</a></strong></div></div>
+   </div>
+   <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/shaikazeeza7386@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New Portfolio Message for Azeeza Shaik">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <div class="field"><label for="senderName">YOUR NAME</label><input id="senderName" name="name" type="text" placeholder="Enter your name" required></div>
+    <div class="field"><label for="senderEmail">YOUR EMAIL</label><input id="senderEmail" name="email" type="email" placeholder="Enter your email" required></div>
+    <div class="field"><label for="senderSubject">SUBJECT</label><input id="senderSubject" name="subject" type="text" placeholder="Internship / Project Collaboration"></div>
+    <div class="field"><label for="senderMessage">MESSAGE</label><textarea id="senderMessage" name="message" placeholder="Write your message..." required></textarea></div>
+    <button class="btn" type="submit">SEND MESSAGE ↗</button>
+    <p id="formStatus" class="muted" style="font-size:11px;margin-top:13px"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <span>© 2026 AZEEZA SHAIK. MADE WITH CURIOSITY.</span>
+  <span><a href="https://www.linkedin.com/in/azeeza-shaik-08769b38a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="accent">LINKEDIN ↗</a> · <a href="https://github.com/shaikazeeza7386-dot" target="_blank" rel="noopener noreferrer" class="accent">GITHUB ↗</a> · DESIGNED &amp; BUILT WITH HTML · CSS · JS</span>
+  <a href="#home" class="accent">BACK TO TOP ↑</a>
+ </div>
+</footer>
+
+<div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+ <div class="cert-modal-box">
+  <div class="cert-modal-head">
+   <div class="cert-modal-meta">
+    <small id="certModalIssuer">VERIFIED CREDENTIAL</small>
+    <h4 id="certModalTitle">Certificate Preview</h4>
+   </div>
+   <div class="cert-modal-controls">
+    <a id="certModalLink" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer" style="padding:8px 14px;font-size:11px">OPEN ORIGINAL ↗</a>
+    <button type="button" class="cert-modal-close" id="certModalClose" aria-label="Close certificate preview">×</button>
+   </div>
+  </div>
+  <div class="cert-modal-img-wrap">
+   <img id="certModalImg" alt="Certificate Preview">
+  </div>
+ </div>
+</div>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>

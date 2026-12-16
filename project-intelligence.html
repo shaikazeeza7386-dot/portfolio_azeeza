@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered Project Intelligence Platform | Azeeza Shaik</title>
+<meta name="description" content="Real-time engineering workflow analytics dashboard featuring sprint velocity forecasting, automated bottleneck detection, and AI delivery projections.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23080b12' stroke='%2353f4e5' stroke-width='6'/><text x='50%' y='62%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='40' font-weight='700' fill='%2353f4e5'>PI</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b12;
+    --panel: #101621;
+    --panel2: #151e2c;
+    --text: #f3f6ff;
+    --muted: #9aa7ba;
+    --cyan: #53f4e5;
+    --purple: #a78bfa;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --line: rgba(255, 255, 255, 0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(rgba(83, 244, 229, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(83, 244, 229, 0.035) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(to bottom, black, transparent 92%);
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font: inherit; }
+
+  .mono { font-family: 'DM Mono', monospace; }
+  .muted { color: var(--muted); }
+  .accent { color: var(--cyan); }
+  .container { width: min(1240px, 92%); margin: 0 auto; }
+
+  /* Ambient glows */
+  .glow-a, .glow-b {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(150px);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .glow-a { width: 380px; height: 380px; background: var(--cyan); opacity: 0.08; top: -80px; left: -120px; }
+  .glow-b { width: 420px; height: 420px; background: var(--purple); opacity: 0.09; bottom: -120px; right: -120px; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(8, 11, 18, 0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    min-height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(83, 244, 229, 0.2), rgba(167, 139, 250, 0.2));
+    border: 1px solid rgba(83, 244, 229, 0.4);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: var(--cyan);
+    font-size: 14px;
+  }
+  .brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: rgba(52, 211, 153, 0.08);
+    color: var(--emerald);
+    font-size: 11px;
+  }
+  .pill-live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 10px var(--emerald);
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+
+  .select-box {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+  }
+  .select-box:focus { border-color: var(--cyan); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--cyan);
+    background: var(--cyan);
+    color: #061018;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(83, 244, 229, 0.25); }
+  .btn-outline {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: none; }
+
+  /* Main Layout */
+  main { padding: 30px 0 64px; display: flex; flex-direction: column; gap: 26px; }
+
+  .hero-banner {
+    background: linear-gradient(135deg, rgba(16, 22, 33, 0.92), rgba(21, 30, 44, 0.78));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-banner h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.8px; line-height: 1.15; }
+  .hero-banner p { color: var(--muted); font-size: 14px; max-width: 650px; margin-top: 8px; line-height: 1.65; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .card {
+    background: rgba(16, 22, 33, 0.88);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: blur(12px);
+  }
+  .kpi-card { position: relative; overflow: hidden; }
+  .kpi-card::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    opacity: 0.7;
+  }
+  .kpi-label { font-size: 11px; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; }
+  .kpi-value { font-size: 30px; font-weight: 700; margin: 10px 0 6px; letter-spacing: -1px; }
+  .kpi-delta { font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .up { color: var(--emerald); }
+  .warn { color: var(--amber); }
+  .danger { color: var(--rose); }
+
+  /* Two Column Grid */
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18px;
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .panel-title { font-size: 16px; font-weight: 700; }
+  .panel-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  /* Chart */
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+    background: rgba(8, 11, 18, 0.55);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .chart-legend {
+    display: flex;
+    gap: 18px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+  svg.velocity-svg { width: 100%; height: 240px; overflow: visible; display: block; }
+  .chart-tooltip {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(21, 30, 44, 0.9);
+    border: 1px solid rgba(83, 244, 229, 0.25);
+    font-size: 12px;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Bottleneck List */
+  .alert-list { display: flex; flex-direction: column; gap: 12px; }
+  .alert-item {
+    background: rgba(21, 30, 44, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: 0.2s ease;
+  }
+  .alert-item.resolved {
+    opacity: 0.55;
+    border-color: rgba(52, 211, 153, 0.3);
+  }
+  .alert-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+  .badge-high { background: rgba(251, 113, 133, 0.16); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.35); }
+  .badge-med { background: rgba(251, 191, 36, 0.16); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+  .badge-ok { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
+  .alert-item h4 { font-size: 14px; }
+  .alert-item p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .alert-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .mini-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(83, 244, 229, 0.1);
+    border: 1px solid rgba(83, 244, 229, 0.3);
+    color: var(--cyan);
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .mini-btn:hover { background: var(--cyan); color: #061018; }
+  .mini-btn:disabled { opacity: 0.5; cursor: default; }
+
+  /* Simulator & Table Grid */
+  .lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr;
+    gap: 18px;
+  }
+  .slider-group { display: flex; flex-direction: column; gap: 14px; }
+  .slider-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .slider-row input[type="range"] {
+    width: 100%;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+  .ai-terminal {
+    margin-top: 16px;
+    background: #060910;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .ai-terminal .ai-head {
+    color: var(--purple);
+    font-size: 11px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Workflow Table */
+  .table-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .input-box {
+    flex: 1;
+    min-width: 180px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-size: 12px;
+    outline: none;
+  }
+  .input-box:focus { border-color: var(--cyan); }
+  .table-scroll { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  th {
+    color: var(--muted);
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  tr:hover td { background: rgba(255, 255, 255, 0.02); }
+  .add-milestone-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: var(--panel2);
+    border: 1px solid rgba(83, 244, 229, 0.45);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    transform: translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s ease;
+    z-index: 50;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 22px 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 1024px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .analytics-grid, .lower-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="glow-a"></div>
+<div class="glow-b"></div>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <div class="brand-mark mono">PI</div>
+      <div>
+        <div class="brand-title">AI-Powered Project Intelligence Platform</div>
+        <div class="brand-sub mono">REAL-TIME WORKFLOW ANALYTICS &amp; DELIVERY FORECASTING</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <span class="pill-live mono"><i></i> AI ENGINE LIVE</span>
+      <select id="projectSelect" class="select-box mono" aria-label="Select Project Stream">
+        <option value="all">Stream: All Active Programs</option>
+        <option value="foodrescue">Stream: FoodRescue v2.4</option>
+        <option value="projectshield">Stream: ProjectShield Core</option>
+        <option value="lumiere">Stream: Lumière Commerce</option>
+      </select>
+      <button type="button" id="runScanBtn" class="btn mono">⚡ Run AI Bottleneck Scan</button>
+      <a href="index.html#projects" class="btn btn-outline mono">← Back to Portfolio</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero-banner">
+    <div>
+      <div class="mono accent" style="font-size:11px;letter-spacing:2px;margin-bottom:8px;">// ENGINEERING WORKFLOW INTELLIGENCE</div>
+      <h1>Predict Sprint Velocity, Catch Bottlenecks Early &amp; Forecast Releases.</h1>
+      <p>
+        Built by <strong style="color:#fff">Azeeza Shaik</strong> — an interactive project intelligence command center monitoring team throughput, code review queues, CI stability, and AI-projected milestone delivery dates.
+      </p>
+    </div>
+    <div class="mono" style="font-size:12px;color:var(--muted);text-align:right;">
+      <div>MODEL: <span class="accent">VELOCITY-FORECAST v3.2</span></div>
+      <div style="margin-top:4px;">LAST TELEMETRY SYNC: <span id="syncTime" style="color:#fff">JUST NOW</span></div>
+    </div>
+  </section>
+
+  <!-- KPI Cards -->
+  <section class="kpi-grid" aria-label="Key Performance Metrics">
+    <article class="card kpi-card">
+      <div class="kpi-label mono">Delivery Confidence</div>
+      <div class="kpi-value" id="kpiConfidence">91%</div>
+      <div class="kpi-delta up mono" id="kpiConfidenceDelta">▲ +6.4% vs last sprint</div>
+    </article>
+
+    <article class="card kpi-card">
+      <div class="kpi-label mono">Sprint Velocity</div>
+      <div class="kpi-value" id="kpiVelocity">48 pts</div>
+      <div class="kpi-delta up mono" id="kpiVelocityDelta">▲ Forecast: 52 pts next</div>
+    </article>
+
+    <article class="card kpi-card">
+      <div class="kpi-label mono">Open Bottlenecks</div>
+      <div class="kpi-value" id="kpiBottlenecks">3</div>
+      <div class="kpi-delta warn mono" id="kpiBottleneckMeta">1 High • 2 Medium priority</div>
+    </article>
+
+    <article class="card kpi-card">
+      <div class="kpi-label mono">Projected Release</div>
+      <div class="kpi-value" id="kpiRelease">11 Days</div>
+      <div class="kpi-delta up mono" id="kpiReleaseMeta">On schedule • ±1.2d variance</div>
+    </article>
+  </section>
+
+  <!-- Chart + Automated Bottleneck Alerts -->
+  <section class="analytics-grid">
+    <article class="card">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Sprint Velocity &amp; AI Delivery Forecast</div>
+          <div class="panel-sub">Hover over any sprint node to inspect completed vs. AI-forecast story points</div>
+        </div>
+        <span class="badge badge-ok mono" id="trendBadge">STEADY ACCELERATION</span>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-legend mono">
+          <span><i class="legend-dot" style="background:var(--cyan)"></i>Actual Completed (pts)</span>
+          <span><i class="legend-dot" style="background:var(--purple)"></i>AI Forecast Curve (pts)</span>
+        </div>
+        <svg class="velocity-svg" id="velocityChart" viewBox="0 0 640 240" role="img" aria-label="Sprint Velocity Forecast Chart"></svg>
+        <div class="chart-tooltip mono" id="chartTooltip">
+          <span id="tooltipLabel">Hover a sprint node to inspect telemetry</span>
+          <span class="accent" id="tooltipValue">8-Sprint Window</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Automated Bottleneck Alerts</div>
+          <div class="panel-sub">Click "Mitigate" to simulate resolving a blocker and recalculate confidence</div>
+        </div>
+      </div>
+      <div class="alert-list" id="alertList"></div>
+    </article>
+  </section>
+
+  <!-- What-If Simulator + Workflow Milestones -->
+  <section class="lower-grid">
+    <article class="card">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">AI Delivery Projection Simulator</div>
+          <div class="panel-sub">Adjust engineering parameters to model release timing and risk</div>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-row">
+          <label class="mono"><span>Active Engineers</span><strong class="accent" id="valEngineers">6 Devs</strong></label>
+          <input type="range" id="simEngineers" min="2" max="12" value="6">
+        </div>
+        <div class="slider-row">
+          <label class="mono"><span>Remaining Scope</span><strong class="accent" id="valScope">120 pts</strong></label>
+          <input type="range" id="simScope" min="40" max="240" step="10" value="120">
+        </div>
+        <div class="slider-row">
+          <label class="mono"><span>PR Review SLA</span><strong class="accent" id="valReview">6 hrs</strong></label>
+          <input type="range" id="simReview" min="2" max="36" step="2" value="6">
+        </div>
+        <div class="slider-row">
+          <label class="mono"><span>CI Test Automation</span><strong class="accent" id="valCoverage">82%</strong></label>
+          <input type="range" id="simCoverage" min="30" max="100" step="2" value="82">
+        </div>
+      </div>
+
+      <div class="ai-terminal mono">
+        <div class="ai-head">
+          <span>AI PROJECTION OUTPUT</span>
+          <span id="simStatusBadge" class="up">OPTIMAL</span>
+        </div>
+        <div id="simOutput">
+          Estimated completion in <strong>2.5 sprints (~17 days)</strong> with <strong>91%</strong> delivery confidence. Keeping PR review turnaround under 8h prevents queue buildup.
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Milestone &amp; Workflow Tracker</div>
+          <div class="panel-sub">Filter, search, cycle status, or add a new tracked milestone</div>
+        </div>
+      </div>
+
+      <div class="table-controls">
+        <input type="text" id="taskSearch" class="input-box" placeholder="Search milestone, owner, or module...">
+        <select id="statusFilter" class="select-box mono" aria-label="Filter by milestone status">
+          <option value="all">All Statuses</option>
+          <option value="On Track">On Track</option>
+          <option value="At Risk">At Risk</option>
+          <option value="Blocked">Blocked</option>
+        </select>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>Owner</th>
+              <th>ETA</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="milestoneBody"></tbody>
+        </table>
+      </div>
+
+      <form id="addMilestoneForm" class="add-milestone-row">
+        <input type="text" id="newMilestoneTitle" class="input-box" placeholder="Add new milestone (e.g., API Caching Layer)" required>
+        <input type="text" id="newMilestoneOwner" class="input-box" style="max-width:150px" placeholder="Owner (e.g., Azeeza)" required>
+        <button type="submit" class="btn mono">+ Add</button>
+      </form>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner mono">
+    <span>AI-POWERED PROJECT INTELLIGENCE PLATFORM • ENGINEERED BY <strong style="color:#fff">AZEEZA SHAIK</strong></span>
+    <span>
+      <a href="index.html" class="accent">PORTFOLIO HOME ↗</a> ·
+      <a href="https://github.com/shaikazeeza7386-dot" target="_blank" rel="noopener noreferrer" class="accent">GITHUB ↗</a>
+    </span>
+  </div>
+</footer>
+
+<div class="toast mono" id="toast">Updated</div>
+
+<script>
+(() => {
+  const STREAMS = {
+    all: {
+      confidence: 91,
+      velocity: 48,
+      forecastNext: 52,
+      releaseDays: 11,
+      trend: "STEADY ACCELERATION",
+      sprints: [
+        { label: "S1", actual: 30, forecast: 32 },
+        { label: "S2", actual: 34, forecast: 35 },
+        { label: "S3", actual: 37, forecast: 38 },
+        { label: "S4", actual: 41, forecast: 40 },
+        { label: "S5", actual: 43, forecast: 44 },
+        { label: "S6", actual: 45, forecast: 46 },
+        { label: "S7", actual: 48, forecast: 49 },
+        { label: "S8", actual: null, forecast: 52 }
+      ],
+      alerts: [
+        { id: "a1", severity: "High", title: "PR Review Queue Latency", detail: "4 backend pull requests exceeded 18h review SLA, delaying integration tests.", impact: "+14h cycle delay", resolved: false },
+        { id: "a2", severity: "Med", title: "CI E2E Flakiness Spike", detail: "Checkout verification spec retried 3 times on staging build #412.", impact: "+6% failure risk", resolved: false },
+        { id: "a3", severity: "Med", title: "NGO Routing API Burst", detail: "Peak geo-lookup latency reached 490ms under simulated event load.", impact: "+110ms p95", resolved: false }
+      ]
+    },
+    foodrescue: {
+      confidence: 94,
+      velocity: 44,
+      forecastNext: 47,
+      releaseDays: 8,
+      trend: "HIGH PREDICTABILITY",
+      sprints: [
+        { label: "S1", actual: 28, forecast: 29 },
+        { label: "S2", actual: 31, forecast: 32 },
+        { label: "S3", actual: 35, forecast: 35 },
+        { label: "S4", actual: 38, forecast: 37 },
+        { label: "S5", actual: 40, forecast: 41 },
+        { label: "S6", actual: 42, forecast: 43 },
+        { label: "S7", actual: 44, forecast: 45 },
+        { label: "S8", actual: null, forecast: 47 }
+      ],
+      alerts: [
+        { id: "f1", severity: "Med", title: "Pickup Window Sync Lag", detail: "Volunteer route cache refresh interval set to 5m instead of 60s.", impact: "+4m dispatch lag", resolved: false },
+        { id: "f2", severity: "Med", title: "Image Upload Compression", detail: "Large donor meal photos can be compressed client-side before upload.", impact: "-38% payload", resolved: false }
+      ]
+    },
+    projectshield: {
+      confidence: 88,
+      velocity: 51,
+      forecastNext: 55,
+      releaseDays: 14,
+      trend: "RISK WATCH ACTIVE",
+      sprints: [
+        { label: "S1", actual: 32, forecast: 33 },
+        { label: "S2", actual: 36, forecast: 36 },
+        { label: "S3", actual: 39, forecast: 41 },
+        { label: "S4", actual: 44, forecast: 43 },
+        { label: "S5", actual: 46, forecast: 47 },
+        { label: "S6", actual: 49, forecast: 50 },
+        { label: "S7", actual: 51, forecast: 52 },
+        { label: "S8", actual: null, forecast: 55 }
+      ],
+      alerts: [
+        { id: "p1", severity: "High", title: "Risk Model Feature Drift", detail: "Historical milestone variance weights need recalibration for Q4 sprint.", impact: "-5% accuracy", resolved: false },
+        { id: "p2", severity: "Med", title: "Webhook Retry Backoff", detail: "Slack alert dispatcher missing exponential backoff on HTTP 429.", impact: "Alert delay risk", resolved: false }
+      ]
+    },
+    lumiere: {
+      confidence: 96,
+      velocity: 39,
+      forecastNext: 42,
+      releaseDays: 6,
+      trend: "ON TARGET FOR LAUNCH",
+      sprints: [
+        { label: "S1", actual: 24, forecast: 25 },
+        { label: "S2", actual: 27, forecast: 28 },
+        { label: "S3", actual: 30, forecast: 31 },
+        { label: "S4", actual: 33, forecast: 33 },
+        { label: "S5", actual: 35, forecast: 36 },
+        { label: "S6", actual: 37, forecast: 38 },
+        { label: "S7", actual: 39, forecast: 40 },
+        { label: "S8", actual: null, forecast: 42 }
+      ],
+      alerts: [
+        { id: "l1", severity: "Med", title: "Reservation Slot Validation", detail: "Add timezone normalization for weekend spa appointment confirmations.", impact: "Edge-case UX", resolved: false }
+      ]
+    }
+  };
+
+  const DEFAULT_MILESTONES = [
+    { id: 1, title: "Predictive Velocity Engine v3.2", owner: "Azeeza S.", eta: "2 Days", status: "On Track" },
+    { id: 2, title: "Automated PR Queue SLA Monitor", owner: "Backend Team", eta: "4 Days", status: "At Risk" },
+    { id: 3, title: "NGO Real-Time Dispatch Map", owner: "Frontend UI", eta: "5 Days", status: "On Track" },
+    { id: 4, title: "CI Staging Flake Quarantine", owner: "QA & DevOps", eta: "6 Days", status: "Blocked" },
+    { id: 5, title: "Executive PDF Export Pipeline", owner: "Azeeza S.", eta: "9 Days", status: "On Track" }
+  ];
+
+  let activeStreamKey = "all";
+  let milestones = loadMilestones();
+
+  const projectSelect = document.getElementById("projectSelect");
+  const runScanBtn = document.getElementById("runScanBtn");
+  const syncTimeEl = document.getElementById("syncTime");
+  const toastEl = document.getElementById("toast");
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  function loadMilestones() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("pi_platform_milestones") || "null");
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch (_) {}
+    return DEFAULT_MILESTONES.map(m => ({ ...m }));
+  }
+
+  function saveMilestones() {
+    try {
+      localStorage.setItem("pi_platform_milestones", JSON.stringify(milestones));
+    } catch (_) {}
+  }
+
+  function renderDashboard() {
+    const data = STREAMS[activeStreamKey];
+    const openAlerts = data.alerts.filter(a => !a.resolved);
+    const resolvedCount = data.alerts.length - openAlerts.length;
+    const adjustedConfidence = Math.min(99, data.confidence + resolvedCount * 2);
+    const adjustedRelease = Math.max(3, data.releaseDays - resolvedCount);
+
+    document.getElementById("kpiConfidence").textContent = `${adjustedConfidence}%`;
+    document.getElementById("kpiConfidenceDelta").textContent = resolvedCount > 0
+      ? `▲ +${resolvedCount * 2}% from mitigated bottlenecks`
+      : "▲ +6.4% vs last sprint";
+
+    document.getElementById("kpiVelocity").textContent = `${data.velocity} pts`;
+    document.getElementById("kpiVelocityDelta").textContent = `▲ Forecast: ${data.forecastNext} pts next`;
+
+    document.getElementById("kpiBottlenecks").textContent = String(openAlerts.length);
+    const highCount = openAlerts.filter(a => a.severity === "High").length;
+    const medCount = openAlerts.filter(a => a.severity === "Med").length;
+    document.getElementById("kpiBottleneckMeta").textContent = openAlerts.length === 0
+      ? "All bottlenecks mitigated ✓"
+      : `${highCount} High • ${medCount} Medium priority`;
+    document.getElementById("kpiBottleneckMeta").className = `kpi-delta mono ${openAlerts.length === 0 ? "up" : highCount > 0 ? "danger" : "warn"}`;
+
+    document.getElementById("kpiRelease").textContent = `${adjustedRelease} Days`;
+    document.getElementById("kpiReleaseMeta").textContent = `On schedule • ±1.2d variance`;
+    document.getElementById("trendBadge").textContent = data.trend;
+
+    renderVelocityChart(data.sprints);
+    renderAlerts(data.alerts);
+    renderMilestones();
+  }
+
+  function renderVelocityChart(sprints) {
+    const svg = document.getElementById("velocityChart");
+    const width = 640;
+    const height = 240;
+    const padL = 42;
+    const padR = 24;
+    const padT = 20;
+    const padB = 34;
+    const plotW = width - padL - padR;
+    const plotH = height - padT - padB;
+    const maxVal = 65;
+
+    const xFor = i => padL + (i * plotW) / (sprints.length - 1);
+    const yFor = v => padT + plotH - (v / maxVal) * plotH;
+
+    let gridSvg = "";
+    [15, 30, 45, 60].forEach(val => {
+      const y = yFor(val);
+      gridSvg += `<line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4"/>`;
+      gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#9aa7ba" font-size="10" font-family="DM Mono, monospace">${val}</text>`;
+    });
+
+    const forecastPts = sprints.map((s, i) => `${xFor(i).toFixed(1)},${yFor(s.forecast).toFixed(1)}`).join(" ");
+    const actualItems = sprints.map((s, i) => ({ ...s, i })).filter(s => s.actual !== null);
+    const actualPts = actualItems.map(s => `${xFor(s.i).toFixed(1)},${yFor(s.actual).toFixed(1)}`).join(" ");
+    const areaPts = `${xFor(actualItems[0].i).toFixed(1)},${(padT + plotH).toFixed(1)} ${actualPts} ${xFor(actualItems[actualItems.length - 1].i).toFixed(1)},${(padT + plotH).toFixed(1)}`;
+
+    let nodesSvg = "";
+    sprints.forEach((s, i) => {
+      const x = xFor(i);
+      const yf = yFor(s.forecast);
+      nodesSvg += `<text x="${x}" y="${height - 10}" text-anchor="middle" fill="#9aa7ba" font-size="11" font-family="DM Mono, monospace">${s.label}</text>`;
+      nodesSvg += `<circle class="chart-node" data-idx="${i}" cx="${x}" cy="${yf}" r="4.5" fill="#a78bfa" stroke="#080b12" stroke-width="2" style="cursor:pointer"/>`;
+      if (s.actual !== null) {
+        const ya = yFor(s.actual);
+        nodesSvg += `<circle class="chart-node" data-idx="${i}" cx="${x}" cy="${ya}" r="5.5" fill="#53f4e5" stroke="#080b12" stroke-width="2" style="cursor:pointer"/>`;
+      }
+    });
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#53f4e5" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#53f4e5" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      ${gridSvg}
+      <polygon points="${areaPts}" fill="url(#areaGrad)"/>
+      <polyline points="${forecastPts}" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <polyline points="${actualPts}" fill="none" stroke="#53f4e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      ${nodesSvg}
+    `;
+
+    svg.querySelectorAll(".chart-node").forEach(node => {
+      node.addEventListener("mouseenter", () => {
+        const idx = Number(node.getAttribute("data-idx"));
+        const s = sprints[idx];
+        document.getElementById("tooltipLabel").textContent = s.actual !== null
+          ? `${s.label} — Actual: ${s.actual} pts | AI Forecast: ${s.forecast} pts`
+          : `${s.label} (Upcoming) — AI Forecast: ${s.forecast} pts`;
+        document.getElementById("tooltipValue").textContent = s.actual !== null
+          ? `Delta: ${s.actual - s.forecast >= 0 ? "+" : ""}${s.actual - s.forecast} pts`
+          : "AI PROJECTED";
+      });
+    });
+  }
+
+  function renderAlerts(alerts) {
+    const list = document.getElementById("alertList");
+    list.innerHTML = alerts.map(alert => {
+      const badgeClass = alert.resolved ? "badge-ok" : alert.severity === "High" ? "badge-high" : "badge-med";
+      const badgeText = alert.resolved ? "MITIGATED" : `${alert.severity} RISK`;
+      return `
+        <div class="alert-item ${alert.resolved ? "resolved" : ""}">
+          <div class="alert-top">
+            <span class="badge ${badgeClass} mono">${badgeText}</span>
+            <span class="mono muted" style="font-size:11px">${alert.impact}</span>
+          </div>
+          <h4>${alert.title}</h4>
+          <p>${alert.detail}</p>
+          <div class="alert-foot">
+            <span class="mono muted" style="font-size:11px">${alert.resolved ? "Confidence restored (+2%)" : "AI Action Ready"}</span>
+            <button type="button" class="mini-btn mono" data-alert-id="${alert.id}">
+              ${alert.resolved ? "Reopen" : "Mitigate Blocker ✓"}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    list.querySelectorAll(".mini-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-alert-id");
+        const target = STREAMS[activeStreamKey].alerts.find(a => a.id === id);
+        if (target) {
+          target.resolved = !target.resolved;
+          renderDashboard();
+          showToast(target.resolved ? `Mitigated: ${target.title}` : `Reopened: ${target.title}`);
+        }
+      });
+    });
+  }
+
+  function updateSimulator() {
+    const devs = Number(document.getElementById("simEngineers").value);
+    const scope = Number(document.getElementById("simScope").value);
+    const review = Number(document.getElementById("simReview").value);
+    const coverage = Number(document.getElementById("simCoverage").value);
+
+    document.getElementById("valEngineers").textContent = `${devs} Devs`;
+    document.getElementById("valScope").textContent = `${scope} pts`;
+    document.getElementById("valReview").textContent = `${review} hrs`;
+    document.getElementById("valCoverage").textContent = `${coverage}%`;
+
+    const effectiveVelocity = Math.max(14, Math.round(devs * 7.8 * (coverage / 85) - Math.max(0, review - 8) * 0.45));
+    const sprintsNeeded = (scope / effectiveVelocity).toFixed(1);
+    const estDays = Math.max(4, Math.round(Number(sprintsNeeded) * 7));
+    const confidence = Math.min(98, Math.max(54, Math.round(74 + (coverage - 50) * 0.35 - Math.max(0, review - 8) * 0.9)));
+
+    const badge = document.getElementById("simStatusBadge");
+    if (confidence >= 85) {
+      badge.textContent = "OPTIMAL";
+      badge.className = "up";
+    } else if (confidence >= 70) {
+      badge.textContent = "MODERATE RISK";
+      badge.className = "warn";
+    } else {
+      badge.textContent = "BOTTLENECK WARNING";
+      badge.className = "danger";
+    }
+
+    const tip = review > 14
+      ? "Review turnaround exceeds 14h — add automated pre-checks or second reviewer."
+      : coverage < 65
+        ? "CI coverage below 65% increases regression rollback probability."
+        : "Throughput and test coverage are well balanced for predictable delivery.";
+
+    document.getElementById("simOutput").innerHTML = `
+      Estimated completion in <strong>${sprintsNeeded} sprints (~${estDays} days)</strong> at <strong>${effectiveVelocity} pts/sprint</strong> with <strong>${confidence}%</strong> confidence. ${tip}
+    `;
+  }
+
+  function renderMilestones() {
+    const query = document.getElementById("taskSearch").value.trim().toLowerCase();
+    const filter = document.getElementById("statusFilter").value;
+    const body = document.getElementById("milestoneBody");
+
+    const filtered = milestones.filter(m => {
+      const matchesFilter = filter === "all" || m.status === filter;
+      const matchesQuery = !query || m.title.toLowerCase().includes(query) || m.owner.toLowerCase().includes(query);
+      return matchesFilter && matchesQuery;
+    });
+
+    if (filtered.length === 0) {
+      body.innerHTML = `<tr><td colspan="5" class="muted mono" style="text-align:center;padding:20px;">No milestones match your filter.</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = filtered.map(m => {
+      const badgeClass = m.status === "On Track" ? "badge-ok" : m.status === "At Risk" ? "badge-med" : "badge-high";
+      return `
+        <tr>
+          <td><strong>${escapeHtml(m.title)}</strong></td>
+          <td class="muted">${escapeHtml(m.owner)}</td>
+          <td class="mono">${escapeHtml(m.eta)}</td>
+          <td><span class="badge ${badgeClass} mono">${escapeHtml(m.status)}</span></td>
+          <td><button type="button" class="mini-btn mono cycle-btn" data-id="${m.id}">Cycle Status</button></td>
+        </tr>
+      `;
+    }).join("");
+
+    body.querySelectorAll(".cycle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.getAttribute("data-id"));
+        const order = ["On Track", "At Risk", "Blocked"];
+        const item = milestones.find(m => m.id === id);
+        if (item) {
+          item.status = order[(order.indexOf(item.status) + 1) % order.length];
+          saveMilestones();
+          renderMilestones();
+          showToast(`Updated "${item.title}" → ${item.status}`);
+        }
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  projectSelect.addEventListener("change", () => {
+    activeStreamKey = projectSelect.value;
+    syncTimeEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    renderDashboard();
+    showToast(`Switched stream: ${projectSelect.options[projectSelect.selectedIndex].text}`);
+  });
+
+  runScanBtn.addEventListener("click", () => {
+    syncTimeEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    renderDashboard();
+    showToast("AI Bottleneck Scan complete — telemetry refreshed.");
+  });
+
+  ["simEngineers", "simScope", "simReview", "simCoverage"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateSimulator);
+  });
+
+  document.getElementById("taskSearch").addEventListener("input", renderMilestones);
+  document.getElementById("statusFilter").addEventListener("change", renderMilestones);
+
+  document.getElementById("addMilestoneForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const titleEl = document.getElementById("newMilestoneTitle");
+    const ownerEl = document.getElementById("newMilestoneOwner");
+    const title = titleEl.value.trim();
+    const owner = ownerEl.value.trim();
+    if (!title || !owner) return;
+
+    milestones.unshift({
+      id: Date.now(),
+      title,
+      owner,
+      eta: "7 Days",
+      status: "On Track"
+    });
+    saveMilestones();
+    titleEl.value = "";
+    ownerEl.value = "";
+    renderMilestones();
+    showToast(`Milestone added: ${title}`);
+  });
+
+  renderDashboard();
+  updateSimulator();
+})();
+</script>
+</body>
+</html>
